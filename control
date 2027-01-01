@@ -1,0 +1,9 @@
+Package: com.aceguard.dylib
+Name: aceguard
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Runtime cleanup for the anogs (Tencent ACE) environment checks inside PUBG Mobile.
+Maintainer: aceguard
+Author: aceguard
+Section: Tweaks
+Depends: mobilesubstrate
