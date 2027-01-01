@@ -1,0 +1,12 @@
+{
+    Filter = {
+        Bundles = (
+            "com.tencent.ig",
+            "com.tencent.igce",
+            "com.tencent.iglite",
+            "com.pubg.krmobile",
+            "com.rekoo.pubgm",
+            "com.vng.pubgmobile"
+        );
+    };
+}
