@@ -1,0 +1,37 @@
+name: build-aceguard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build deps
+        run: brew install ldid xz make
+
+      - name: Install Theos
+        run: |
+          git clone --depth 1 --recursive https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Build dylib
+        run: make -j4
+
+      - name: Collect artifact
+        run: |
+          mkdir -p dist
+          FOUND=$(find . -name 'aceguard.dylib' | head -1)
+          echo "found: $FOUND"
+          cp "$FOUND" dist/aceguard.dylib
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aceguard-dylib
+          path: dist/aceguard.dylib
